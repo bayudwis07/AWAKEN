@@ -1,0 +1,39 @@
+/* AWAKEN — responsive.css: tablet compact sidebar, mobile bottom navigation, safe areas. */
+@media (max-width: 1199.98px) {
+  .content-grid { grid-template-columns: minmax(0, 1fr); }
+  .status-panel { position: static; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+}
+
+/* Tablet: compact icon sidebar */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .sidebar { width: 4.6rem; }
+  .sidebar .label, .sidebar .nav-section, .sidebar .brand-text { display: none; }
+  .nav-link-aw { justify-content: center; }
+  .kpi-row { grid-template-columns: repeat(2, 1fr); }
+  #sidebarToggle { display: none; }
+}
+
+/* Mobile: bottom nav, full-width cards */
+@media (max-width: 767.98px) {
+  .sidebar { display: none; }
+  #sidebarToggle { display: none; }
+  .topbar { padding-left: 1rem; padding-right: 1rem; }
+  .content { padding: 1rem; padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+  .bottom-nav { display: flex; position: fixed; bottom: 0; left: 0; right: 0; z-index: 1030; background: var(--aw-surface);
+    border-top: 1px solid var(--aw-border); padding: .35rem .25rem calc(.35rem + env(safe-area-inset-bottom)); justify-content: space-around; }
+  .bottom-nav a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: .1rem; padding: .35rem 0; min-height: 3rem;
+    color: var(--aw-text-2); text-decoration: none; font-size: .66rem; font-weight: 600; border-radius: .6rem; }
+  .bottom-nav a i { font-size: 1.25rem; }
+  .bottom-nav a.active { color: var(--aw-accent); }
+  .kpi-row { grid-template-columns: repeat(2, 1fr); gap: .75rem; }
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero .level-num { font-size: 2.1rem; }
+  .aw-card { padding: 1rem; border-radius: .9rem; }
+  .avatar-picker { grid-template-columns: repeat(4, 1fr); }
+  .pw-checklist { grid-template-columns: 1fr; }
+  .modal-dialog { margin: .5rem; }
+  .btn { min-height: 2.75rem; }
+  .table-aw { font-size: .82rem; }
+  .hide-mobile { display: none !important; }
+}
+@media (min-width: 768px) { .show-mobile { display: none !important; } }
